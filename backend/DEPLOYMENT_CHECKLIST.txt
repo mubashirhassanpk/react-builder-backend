@@ -1,0 +1,124 @@
+═══════════════════════════════════════════════════════════════
+  cPanel Deployment Checklist for server_standalone.py
+═══════════════════════════════════════════════════════════════
+
+PRE-DEPLOYMENT
+══════════════
+[ ] Verify cPanel has Python 3.9+ support
+[ ] Check Node.js is installed (v16+): node --version
+[ ] Check Yarn is installed: yarn --version  
+[ ] Check Git is installed: git --version
+[ ] Confirm disk space available (builds can be large)
+
+FILES TO UPLOAD
+═══════════════
+[ ] server_standalone.py
+[ ] passenger_wsgi.py (WSGI entry point - created for you)
+[ ] json_storage.py
+[ ] port_utils.py
+[ ] netlify_deployer.py
+[ ] requirements.txt (or requirements_cpanel.txt for minimal version)
+
+CPANEL CONFIGURATION
+═══════════════════
+[ ] Python version: 3.11.10 (or highest available)
+[ ] Application root: /home/yourusername/react-builder/backend
+[ ] Application URL: yourdomain.com/api
+[ ] Application startup file: passenger_wsgi.py
+[ ] Application Entry point: app
+
+ENVIRONMENT VARIABLES TO ADD
+════════════════════════════
+[ ] PYTHONPATH = /home/yourusername/react-builder/backend
+[ ] PATH = (include Node.js path if needed)
+
+DIRECTORY SETUP
+═══════════════
+[ ] Create builds directory: mkdir builds
+[ ] Create data directory: mkdir data
+[ ] Set permissions: chmod 777 builds data
+
+DEPENDENCY INSTALLATION
+═══════════════════════
+[ ] SSH into server
+[ ] Navigate to app directory
+[ ] Activate virtual environment
+[ ] Run: pip install --upgrade pip
+[ ] Run: pip install -r requirements.txt
+
+VERIFICATION
+════════════
+[ ] Test API health: curl https://yourdomain.com/api/
+[ ] Test builds endpoint: curl https://yourdomain.com/api/builds
+[ ] Check application logs in cPanel for errors
+[ ] Verify builds directory is writable
+[ ] Verify data/builds.json is created
+
+FRONTEND DEPLOYMENT (Optional)
+══════════════════════════════
+[ ] Build frontend locally: yarn build
+[ ] Upload build folder to public_html
+[ ] Update REACT_APP_BACKEND_URL to point to cPanel API
+[ ] Test frontend can connect to backend API
+
+SECURITY & OPTIMIZATION
+═══════════════════════
+[ ] Update CORS settings in server_standalone.py for your domain
+[ ] Set up SSL certificate for HTTPS
+[ ] Configure proper file upload limits
+[ ] Set up automatic backups for data/builds.json
+[ ] Monitor disk space usage (builds folder)
+[ ] Set up error logging and monitoring
+
+COMMON ISSUES TO CHECK
+══════════════════════
+[ ] If "Module not found": reinstall requirements.txt
+[ ] If "Permission denied": fix directory permissions (chmod)
+[ ] If "yarn not found": install Yarn globally
+[ ] If builds timeout: consider upgrading to VPS
+[ ] If high memory usage: monitor shared hosting limits
+
+POST-DEPLOYMENT
+═══════════════
+[ ] Test React project upload functionality
+[ ] Test paste code functionality
+[ ] Test GitHub clone functionality
+[ ] Test build download
+[ ] Test Netlify deployment (if using)
+[ ] Monitor application performance
+[ ] Set up monitoring/alerts for downtime
+
+═══════════════════════════════════════════════════════════════
+
+QUICK REFERENCE COMMANDS
+═════════════════════════
+
+Activate virtualenv:
+→ source /home/yourusername/virtualenv/react-builder/backend/3.11/bin/activate
+
+Install dependencies:
+→ pip install -r requirements.txt
+
+Check app logs:
+→ cPanel → Web Applications → Your App → Logs
+
+Test API:
+→ curl https://yourdomain.com/api/
+
+Fix permissions:
+→ chmod 755 /home/yourusername/react-builder/backend
+→ chmod 777 /home/yourusername/react-builder/backend/builds
+→ chmod 777 /home/yourusername/react-builder/backend/data
+
+Restart application:
+→ cPanel → Web Applications → Your App → Restart
+
+═══════════════════════════════════════════════════════════════
+
+SUPPORT CONTACTS
+════════════════
+- cPanel support: Check with your hosting provider
+- Application issues: Check /app/CPANEL_DEPLOYMENT_GUIDE.md
+- Quick start: Check /app/CPANEL_QUICK_START.md
+
+═══════════════════════════════════════════════════════════════

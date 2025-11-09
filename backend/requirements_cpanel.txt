@@ -1,0 +1,41 @@
+# Minimal requirements for cPanel deployment
+# Core framework
+fastapi==0.110.1
+uvicorn==0.25.0
+starlette==0.37.2
+pydantic==2.12.3
+pydantic_core==2.41.4
+python-multipart==0.0.20
+
+# Async file handling
+aiofiles==25.1.0
+
+# Git support for GitHub cloning
+GitPython==3.1.45
+gitdb==4.0.12
+smmap==5.0.2
+
+# HTTP requests
+requests==2.32.5
+urllib3==2.5.0
+certifi==2025.10.5
+charset-normalizer==3.4.4
+idna==3.11
+
+# Netlify deployment
+requests-oauthlib==2.0.0
+oauthlib==3.3.1
+
+# Python utilities
+python-dotenv==1.2.1
+typing_extensions==4.15.0
+annotated-types==0.7.0
+anyio==4.11.0
+sniffio==1.3.1
+h11==0.16.0
+
+# Note: Remove these if you don't need full functionality:
+# - motor, pymongo (MongoDB - not needed for standalone version)
+# - pandas, numpy (Data analysis - may not be needed)
+# - pytest (Testing - not needed in production)
+# - black, flake8, mypy (Development tools - not needed in production)

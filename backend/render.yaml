@@ -1,0 +1,20 @@
+# Render deployment configuration
+# This file configures your backend deployment on Render
+
+services:
+  - type: web
+    name: react-builder-backend
+    env: python
+    region: oregon  # Choose region closest to your users
+    plan: free  # Change to 'starter' for production
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server_standalone:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PORT
+        generateValue: true
+    healthCheckPath: /api/
+    
+# Note: You can also deploy using Render Dashboard instead of this file
+# This file is optional but helps with Infrastructure as Code
